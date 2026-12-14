@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d141b">
+  <meta name="description" content="You are being redirected to ClashHost.">
+  <title>ClashHost – Redirecting</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0d141b;
+      --panel: #111a23;
+      --panel-2: #171d23;
+      --gold: #f5c400;
+      --gold-soft: #dcae16;
+      --text: #f5f6f7;
+      --muted: #9aa4ae;
+      --line: rgba(245, 196, 0, .19);
+    }
+    * { box-sizing: border-box; }
+    html { min-height: 100%; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      color: var(--text);
+      background:
+        radial-gradient(ellipse at 50% 42%, rgba(245,196,0,.075), transparent 34rem),
+        radial-gradient(ellipse at 50% 100%, rgba(35,54,69,.22), transparent 38rem),
+        var(--bg);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    .topbar {
+      width: min(100% - 32px, 1200px);
+      min-height: 64px;
+      margin: 0 auto;
+      padding: 0 22px;
+      display: flex;
+      align-items: center;
+      border: 1px solid rgba(255,255,255,.055);
+      border-top: 0;
+      border-radius: 0 0 13px 13px;
+      background: rgba(8,12,17,.72);
+      backdrop-filter: blur(16px);
+    }
+    .brand { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; font-weight: 750; letter-spacing: -.025em; }
+    .brand-mark {
+      width: 38px; height: 38px; display: grid; place-items: center;
+      border: 1px solid rgba(245,196,0,.38); border-radius: 50%;
+      color: var(--gold); background: linear-gradient(145deg, #42391b, #171a18 72%);
+      box-shadow: 0 0 22px rgba(245,196,0,.12), inset 0 1px rgba(255,255,255,.12);
+    }
+    .brand-mark svg { width: 21px; height: 21px; }
+    .brand small { color: var(--gold); font-size: 9px; vertical-align: top; margin-left: 2px; }
+    main { flex: 1; display: grid; place-items: center; padding: 72px 20px 88px; }
+    .content { width: min(100%, 680px); text-align: center; animation: appear .7s ease both; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 9px;
+      padding: 8px 15px; border: 1px solid rgba(245,196,0,.27); border-radius: 999px;
+      color: var(--gold); background: rgba(245,196,0,.055);
+      font-size: 10px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase;
+      box-shadow: 0 0 26px rgba(245,196,0,.055);
+    }
+    .eyebrow::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 10px var(--gold); }
+    h1 { margin: 25px 0 12px; font-size: clamp(2.15rem, 6vw, 3.65rem); line-height: 1.08; letter-spacing: -.055em; font-weight: 780; }
+    h1 span { color: var(--gold); text-shadow: 0 0 30px rgba(245,196,0,.15); }
+    .subtitle { max-width: 490px; margin: 0 auto; color: var(--muted); font-size: 15px; line-height: 1.75; }
+    .redirect-card {
+      width: min(100%, 480px); margin: 38px auto 0; padding: 27px 28px 25px;
+      border: 1px solid var(--line); border-radius: 22px;
+      background: linear-gradient(155deg, rgba(28,31,29,.92), rgba(8,12,16,.96) 68%);
+      box-shadow: 0 20px 70px rgba(0,0,0,.25), 0 0 45px rgba(245,196,0,.035), inset 0 1px rgba(255,255,255,.055);
+    }
+    .destination-label { color: #858e97; font-size: 10px; font-weight: 750; letter-spacing: .15em; text-transform: uppercase; }
+    .destination { display: flex; align-items: center; justify-content: center; gap: 9px; margin: 10px 0 23px; color: #f4d45a; font-size: clamp(17px, 4vw, 21px); font-weight: 700; letter-spacing: -.025em; }
+    .destination svg { width: 17px; height: 17px; color: var(--gold); }
+    .progress-track { height: 4px; overflow: hidden; border-radius: 99px; background: rgba(255,255,255,.09); }
+    .progress-fill { width: 0; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #c99c00, #ffe16a); box-shadow: 0 0 14px rgba(245,196,0,.5); animation: progress 3.5s linear forwards; }
+    .status { display: flex; justify-content: space-between; gap: 12px; margin-top: 12px; color: #8d969e; font-size: 11px; }
+    .status strong { color: #d8dce0; font-weight: 600; }
+    .actions { margin-top: 24px; }
+    .button {
+      min-height: 47px; display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      padding: 0 22px; border: 1px solid rgba(255,220,75,.5); border-radius: 12px;
+      color: #17150b; background: linear-gradient(135deg, #ffdc42, #eab900);
+      box-shadow: 0 7px 25px rgba(245,196,0,.13); text-decoration: none;
+      font-size: 13px; font-weight: 800; transition: transform .2s, box-shadow .2s, filter .2s;
+    }
+    .button:hover { transform: translateY(-2px); filter: brightness(1.06); box-shadow: 0 10px 30px rgba(245,196,0,.22); }
+    .button:focus-visible, .brand:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+    .button svg { width: 16px; height: 16px; }
+    .fineprint { margin: 17px 0 0; color: #707b85; font-size: 11px; line-height: 1.6; }
+    footer { min-height: 60px; display: flex; align-items: center; justify-content: center; padding: 16px 20px; border-top: 1px solid rgba(255,255,255,.07); background: rgba(7,11,15,.55); color: #737d87; font-size: 11px; text-align: center; }
+    footer span { color: #a4adb5; }
+    .footer-inner { width: min(100%, 900px); display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 24px; }
+    .legal-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 18px; }
+    .legal-links a { color: #929ca6; text-decoration: none; transition: color .2s; }
+    .legal-links a:hover { color: var(--gold); }
+    .legal-links a:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; border-radius: 2px; }
+    @keyframes progress { to { width: 100%; } }
+    @keyframes appear { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+    @media (max-width: 520px) {
+      .topbar { width: 100%; padding: 0 20px; border-radius: 0; }
+      main { padding: 58px 18px 68px; }
+      .redirect-card { padding: 24px 19px 22px; margin-top: 30px; }
+      .status { font-size: 10px; }
+      .footer-inner { flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="https://clashhost.de" aria-label="ClashHost homepage">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5 12 5l8 5.5v7a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17.5z"/><path d="M8 19v-5h8v5M8 10h.01M12 10h.01M16 10h.01"/><path d="M2.8 11.2 12 4.8l9.2 6.4"/></svg>
+      </span>
+      <span>ClashHost<small>®</small></span>
+    </a>
+  </header>
+
+  <main>
+    <section class="content" aria-labelledby="headline">
+      <div class="eyebrow">You are almost there</div>
+      <h1 id="headline">Welcome to <span>ClashHost.</span></h1>
+      <p class="subtitle">You are being redirected to our official website. Everything is ready, and we look forward to seeing you there.</p>
+
+      <div class="redirect-card" aria-live="polite">
+        <div class="destination-label">Your destination</div>
+        <div class="destination">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3h7v7M10 14 21 3"/><path d="M19 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h6"/></svg>
+          clashhost.de
+        </div>
+        <div class="progress-track" role="progressbar" aria-label="Weiterleitung" aria-valuemin="0" aria-valuemax="100"><div class="progress-fill"></div></div>
+        <div class="status"><span>Establishing connection</span><strong>Redirecting in <span id="seconds">4</span>s</strong></div>
+      </div>
+
+      <div class="actions">
+        <a class="button" href="https://clashhost.de">
+          Continue to ClashHost
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+      <p class="fineprint">If you are not redirected automatically, use the button above.</p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="copyright">© <span id="year">2026</span> <span>ClashHost</span> · All rights reserved.</div>
+      <nav class="legal-links" aria-label="Legal information">
+        <a href="https://clashhost.de/en/imprint">Imprint</a>
+        <a href="https://clashhost.de/en/privacy">Privacy Policy</a>
+        <a href="https://clashhost.de/en/terms">Terms of Service</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      const target = 'https://clashhost.de';
+      let remaining = 4;
+      const counter = document.getElementById('seconds');
+      const timer = window.setInterval(() => {
+        remaining -= 1;
+        counter.textContent = String(Math.max(remaining, 0));
+        if (remaining <= 0) {
+          window.clearInterval(timer);
+          window.location.replace(target);
+        }
+      }, 1000);
+      document.getElementById('year').textContent = String(new Date().getFullYear());
+    })();
+  </script>
+</body>
+</html>
